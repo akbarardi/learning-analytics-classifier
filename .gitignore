@@ -1,0 +1,10 @@
+# Dataset files
+
+
+# Generated split datasets
+data/
+
+# Python cache & virtual environments
+__pycache__/
+*.pyc
+venv/
