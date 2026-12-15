@@ -29,6 +29,8 @@ requirements.txt
 
 ## Instalasi
 
+Membutuhkan Python 3.11 atau lebih baru (pandas 3.x).
+
 ```bash
 python -m venv venv
 venv\Scripts\activate          # Windows
@@ -102,7 +104,11 @@ semua dengan `random_state=42` jika ada. Batas `min_samples_leaf` dipakai agar D
 Random Forest tidak menghafal data train (akurasi train 100%). Tidak ada tuning hyperparameter.
 
 **Parameter Naive Bayes.** `results/nb_params_80.csv` berisi prior kelas serta mean dan varians
-per kelas untuk fitur numerik dalam nilai asli (sebelum scaling), untuk contoh perhitungan manual.
+(ddof=0) per kelas untuk **55 fitur** yang dilihat model, untuk contoh perhitungan manual:
+12 fitur numerik dalam nilai asli (sebelum scaling) dan 43 fitur kategorikal yang dihitung sebagai
+kolom one-hot bernilai 0/1 (misalnya `gender_M`, `code_module_AAA`). GaussianNB tidak terpengaruh
+scaling, jadi hitungan manual dari file ini memberi prediksi yang sama dengan model
+(`experiment.py` mengeceknya pada `test_20.csv`: cocok 100%).
 
 ## Keterbatasan
 
