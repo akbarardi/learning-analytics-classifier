@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Training{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Training</h1>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <!-- Alpine.js: saat form dikirim, tombol berubah menjadi "Sedang melatih..." -->
+    <form method="post" enctype="multipart/form-data" x-data="{ loading: false }" @submit="loading = true">
+      <div class="row g-3 align-items-end">
+        <div class="col-md-6">
+          <label class="form-label" for="file">File data train (.csv, .xlsx, .xls)</label>
+          <input class="form-control" type="file" id="file" name="file" accept=".csv,.xlsx,.xls" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="model">Algoritma</label>
+          <select class="form-select" id="model" name="model">
+            {% for key, label in model_names.items() %}
+            <option value="{{ key }}" {% if key == selected %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-2 d-grid">
+          <button class="btn btn-primary" type="submit" :disabled="loading">
+            <span x-show="loading" class="spinner-border spinner-border-sm me-1"></span>
+            <span x-text="loading ? 'Sedang melatih...' : 'Latih'">Latih</span>
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% if error %}
+<div class="alert alert-danger">{{ error }}</div>
+{% endif %}
+
+{% if result %}
+<div class="alert alert-success">
+  Model dilatih dengan <strong>{{ "{:,}".format(n_rows) }}</strong> baris dari <code>{{ filename }}</code>
+  dan disimpan sebagai <code>models/{{ model_file }}</code>.
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-7">
+    <div class="row g-3">
+      <div class="col-4"><div class="card"><div class="card-body">
+        <div class="text-secondary small">Accuracy (train)</div>
+        <div class="metric-value">{{ "%.4f"|format(metrics.accuracy) }}</div>
+      </div></div></div>
+      <div class="col-4"><div class="card"><div class="card-body">
+        <div class="text-secondary small">Precision (Lulus)</div>
+        <div class="metric-value">{{ "%.4f"|format(metrics.precision) }}</div>
+      </div></div></div>
+      <div class="col-4"><div class="card"><div class="card-body">
+        <div class="text-secondary small">Recall (Lulus)</div>
+        <div class="metric-value">{{ "%.4f"|format(metrics.recall) }}</div>
+      </div></div></div>
+    </div>
+    <a class="btn btn-outline-primary mt-3" href="{{ url_for('download', filename=pred_file) }}">Unduh CSV prediksi</a>
+  </div>
+  <div class="col-md-5">
+    <div class="card"><div class="card-body text-center">
+      <img class="img-fluid" src="data:image/png;base64,{{ cm_image }}" alt="Confusion matrix data train">
+    </div></div>
+  </div>
+</div>
+
+<h2 class="h5">Preview prediksi (100 baris pertama)</h2>
+<div class="card"><div class="preview-box">{{ preview|safe }}</div></div>
+{% endif %}
+{% endblock %}

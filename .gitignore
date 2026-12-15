@@ -8,3 +8,9 @@ data/
 __pycache__/
 *.pyc
 venv/
+
+# Output prediksi (bisa dibuat ulang dengan train.py / test.py / webapp)
+predictions/
+
+# File upload sementara webapp
+webapp/uploads/

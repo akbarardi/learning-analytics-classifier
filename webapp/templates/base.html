@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Klasifikasi Kelulusan{% endblock %} · OULAD</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap.min.css') }}">
+  <script defer src="{{ url_for('static', filename='vendor/alpine.min.js') }}"></script>
+  <style>
+    .preview-box { max-height: 420px; overflow: auto; }
+    .preview-box th { position: sticky; top: 0; background: #f8f9fa; white-space: nowrap; }
+    .preview-box td { white-space: nowrap; }
+    .metric-value { font-size: 1.75rem; font-weight: 600; }
+  </style>
+</head>
+<body class="bg-light">
+  <nav class="navbar navbar-expand bg-white border-bottom mb-4">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="{{ url_for('index') }}">Klasifikasi Kelulusan Mahasiswa</a>
+      <div class="navbar-nav">
+        <a class="nav-link {% if request.endpoint == 'index' %}active{% endif %}" href="{{ url_for('index') }}">Beranda</a>
+        <a class="nav-link {% if request.endpoint == 'train' %}active{% endif %}" href="{{ url_for('train') }}">Training</a>
+        <a class="nav-link {% if request.endpoint == 'test' %}active{% endif %}" href="{{ url_for('test') }}">Testing</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container pb-5">
+    {% if page_error %}
+      <div class="alert alert-danger">{{ page_error }}</div>
+      <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">Kembali ke beranda</a>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <script src="{{ url_for('static', filename='vendor/bootstrap.bundle.min.js') }}"></script>
+</body>
+</html>

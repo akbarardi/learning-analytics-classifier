@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Beranda{% endblock %}
+{% block content %}
+<h1 class="h3 mb-1">Perbandingan Model</h1>
+<p class="text-secondary">
+  Hasil <code>experiment.py</code>: 4 algoritma × 3 rasio split. Target: Lulus (Pass + Distinction)
+  vs Tidak Lulus (Fail + Withdrawn). Precision dan recall memakai kelas positif <strong>Lulus</strong>.
+</p>
+
+{% if rows %}
+<div class="card mb-4">
+  <div class="card-body p-0">
+    <table class="table table-hover mb-0 align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Rasio</th><th>Model</th>
+          <th class="text-end">Train accuracy</th><th class="text-end">Test accuracy</th>
+          <th class="text-end">Test precision</th><th class="text-end">Test recall</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+        <tr class="{% if loop.index0 == best_index %}table-success fw-semibold{% endif %}">
+          <td>{{ row.rasio }}</td>
+          <td>{{ row.nama_model }}
+            {% if loop.index0 == best_index %}<span class="badge text-bg-success ms-1">Terbaik</span>{% endif %}
+          </td>
+          <td class="text-end">{{ "%.4f"|format(row.train_accuracy) }}</td>
+          <td class="text-end">{{ "%.4f"|format(row.test_accuracy) }}</td>
+          <td class="text-end">{{ "%.4f"|format(row.test_precision) }}</td>
+          <td class="text-end">{{ "%.4f"|format(row.test_recall) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% if has_chart %}
+<div class="card">
+  <div class="card-body text-center">
+    <img src="{{ url_for('results_file', filename='comparison.png') }}" class="img-fluid"
+         alt="Bar chart test accuracy per model dan rasio">
+  </div>
+</div>
+{% endif %}
+
+{% else %}
+<div class="alert alert-warning">
+  Belum ada hasil perbandingan. Jalankan <code>python experiment.py</code> dulu, lalu muat ulang halaman ini.
+</div>
+{% endif %}
+{% endblock %}

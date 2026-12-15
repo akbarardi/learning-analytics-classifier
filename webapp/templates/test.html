@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Testing{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Testing</h1>
+
+{% if not models %}
+<div class="alert alert-warning">
+  Belum ada model di folder <code>models/</code>. Jalankan <code>python experiment.py</code> atau latih model di halaman
+  <a href="{{ url_for('train') }}">Training</a> dulu.
+</div>
+{% endif %}
+
+<div class="card mb-4">
+  <div class="card-body">
+    <!-- Alpine.js: saat form dikirim, tombol berubah menjadi "Sedang menguji..." -->
+    <form method="post" enctype="multipart/form-data" x-data="{ loading: false }" @submit="loading = true">
+      <div class="row g-3 align-items-end">
+        <div class="col-md-4">
+          <label class="form-label" for="model_file">Model</label>
+          <select class="form-select" id="model_file" name="model_file" required>
+            {% for m in models %}
+            <option value="{{ m }}" {% if m == selected %}selected{% endif %}>{{ m }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="file">File data test (.csv, .xlsx, .xls)</label>
+          <input class="form-control" type="file" id="file" name="file" accept=".csv,.xlsx,.xls" required>
+        </div>
+        <div class="col-md-2 d-grid">
+          <button class="btn btn-primary" type="submit" :disabled="loading">
+            <span x-show="loading" class="spinner-border spinner-border-sm me-1"></span>
+            <span x-text="loading ? 'Sedang menguji...' : 'Uji'">Uji</span>
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% if error %}
+<div class="alert alert-danger">{{ error }}</div>
+{% endif %}
+
+{% if result %}
+<div class="alert alert-success">
+  <strong>{{ "{:,}".format(n_rows) }}</strong> baris dari <code>{{ filename }}</code> diprediksi dengan model
+  <code>{{ selected }}</code>.
+</div>
+
+{% if metrics %}
+<div class="row g-3 mb-4">
+  <div class="col-md-7">
+    <div class="row g-3">
+      <div class="col-4"><div class="card"><div class="card-body">
+        <div class="text-secondary small">Accuracy (test)</div>
+        <div class="metric-value">{{ "%.4f"|format(metrics.accuracy) }}</div>
+      </div></div></div>
+      <div class="col-4"><div class="card"><div class="card-body">
+        <div class="text-secondary small">Precision (Lulus)</div>
+        <div class="metric-value">{{ "%.4f"|format(metrics.precision) }}</div>
+      </div></div></div>
+      <div class="col-4"><div class="card"><div class="card-body">
+        <div class="text-secondary small">Recall (Lulus)</div>
+        <div class="metric-value">{{ "%.4f"|format(metrics.recall) }}</div>
+      </div></div></div>
+    </div>
+    <a class="btn btn-outline-primary mt-3" href="{{ url_for('download', filename=pred_file) }}">Unduh CSV prediksi</a>
+  </div>
+  <div class="col-md-5">
+    <div class="card"><div class="card-body text-center">
+      <img class="img-fluid" src="data:image/png;base64,{{ cm_image }}" alt="Confusion matrix data test">
+    </div></div>
+  </div>
+</div>
+{% else %}
+<div class="alert alert-info">
+  File ini tidak punya kolom <code>final_result</code>, jadi metrik tidak bisa dihitung. Hanya prediksi yang ditampilkan.
+</div>
+<a class="btn btn-outline-primary mb-4" href="{{ url_for('download', filename=pred_file) }}">Unduh CSV prediksi</a>
+{% endif %}
+
+<h2 class="h5">Preview prediksi (100 baris pertama)</h2>
+<div class="card"><div class="preview-box">{{ preview|safe }}</div></div>
+{% endif %}
+{% endblock %}

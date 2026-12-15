@@ -1,0 +1,25 @@
+kelas,class_prior,fitur,mean,var
+Lulus,0.472041,num_of_prev_attempts,0.111716,0.153672
+Lulus,0.472041,studied_credits,73.739844,1280.017467
+Lulus,0.472041,date_registration,-66.749838,2245.954887
+Lulus,0.472041,module_presentation_length,256.753575,169.343321
+Lulus,0.472041,total_vle_materials,312.84376,20416.054968
+Lulus,0.472041,total_clicks,2064.687195,3928205.264682
+Lulus,0.472041,active_days,91.378453,2820.991482
+Lulus,0.472041,unique_vle_accessed,92.091079,3332.634457
+Lulus,0.472041,avg_clicks_per_day,20.777969,124.594629
+Lulus,0.472041,avg_score,78.560524,121.839975
+Lulus,0.472041,num_assessments,8.60871,8.787743
+Lulus,0.472041,num_banked,0.04363,0.235909
+Tidak Lulus,0.527959,num_of_prev_attempts,0.212117,0.301222
+Tidak Lulus,0.527959,studied_credits,85.22156,2020.47975
+Tidak Lulus,0.527959,date_registration,-71.977335,2574.501302
+Tidak Lulus,0.527959,module_presentation_length,255.403095,176.608763
+Tidak Lulus,0.527959,total_vle_materials,328.926921,18301.075874
+Tidak Lulus,0.527959,total_clicks,450.665989,633141.349427
+Tidak Lulus,0.527959,active_days,23.181389,886.748516
+Tidak Lulus,0.527959,unique_vle_accessed,31.861906,1288.995967
+Tidak Lulus,0.527959,avg_clicks_per_day,13.744562,158.483981
+Tidak Lulus,0.527959,avg_score,38.964514,1205.16043
+Tidak Lulus,0.527959,num_assessments,2.416533,9.527648
+Tidak Lulus,0.527959,num_banked,0.074749,0.353776
