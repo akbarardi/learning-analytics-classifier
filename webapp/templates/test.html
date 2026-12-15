@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}Testing{% endblock %}
 {% block content %}
-<h1 class="h3 mb-3">Testing</h1>
+<h1 class="h4 mb-3">Testing</h1>
 
 {% if not models %}
 <div class="alert alert-warning">
@@ -43,7 +43,7 @@
 {% endif %}
 
 {% if result %}
-<div class="alert alert-success">
+<div class="alert alert-success text-break">
   <strong>{{ "{:,}".format(n_rows) }}</strong> baris dari <code>{{ filename }}</code> diprediksi dengan model
   <code>{{ selected }}</code>.
 </div>
@@ -52,23 +52,23 @@
 <div class="row g-3 mb-4">
   <div class="col-md-7">
     <div class="row g-3">
-      <div class="col-4"><div class="card"><div class="card-body">
-        <div class="text-secondary small">Accuracy (test)</div>
+      <div class="col-4"><div class="card h-100"><div class="card-body p-2 p-sm-3">
+        <div class="text-secondary metric-label">Accuracy (test)</div>
         <div class="metric-value">{{ "%.4f"|format(metrics.accuracy) }}</div>
       </div></div></div>
-      <div class="col-4"><div class="card"><div class="card-body">
-        <div class="text-secondary small">Precision (Lulus)</div>
+      <div class="col-4"><div class="card h-100"><div class="card-body p-2 p-sm-3">
+        <div class="text-secondary metric-label">Precision (Lulus)</div>
         <div class="metric-value">{{ "%.4f"|format(metrics.precision) }}</div>
       </div></div></div>
-      <div class="col-4"><div class="card"><div class="card-body">
-        <div class="text-secondary small">Recall (Lulus)</div>
+      <div class="col-4"><div class="card h-100"><div class="card-body p-2 p-sm-3">
+        <div class="text-secondary metric-label">Recall (Lulus)</div>
         <div class="metric-value">{{ "%.4f"|format(metrics.recall) }}</div>
       </div></div></div>
     </div>
-    <a class="btn btn-outline-primary mt-3" href="{{ url_for('download', filename=pred_file) }}">Unduh CSV prediksi</a>
+    <a class="btn btn-outline-primary mt-3 w-100 w-sm-auto" href="{{ url_for('download', filename=pred_file) }}">Unduh CSV prediksi</a>
   </div>
   <div class="col-md-5">
-    <div class="card"><div class="card-body text-center">
+    <div class="card"><div class="card-body text-center p-2 p-sm-3">
       <img class="img-fluid" src="data:image/png;base64,{{ cm_image }}" alt="Confusion matrix data test">
     </div></div>
   </div>
@@ -77,7 +77,7 @@
 <div class="alert alert-info">
   File ini tidak punya kolom <code>final_result</code>, jadi metrik tidak bisa dihitung. Hanya prediksi yang ditampilkan.
 </div>
-<a class="btn btn-outline-primary mb-4" href="{{ url_for('download', filename=pred_file) }}">Unduh CSV prediksi</a>
+<a class="btn btn-outline-primary mb-4 w-100 w-sm-auto" href="{{ url_for('download', filename=pred_file) }}">Unduh CSV prediksi</a>
 {% endif %}
 
 <h2 class="h5">Preview prediksi (100 baris pertama)</h2>

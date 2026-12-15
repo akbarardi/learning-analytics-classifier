@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}Training{% endblock %}
 {% block content %}
-<h1 class="h3 mb-3">Training</h1>
+<h1 class="h4 mb-3">Training</h1>
 
 <div class="card mb-4">
   <div class="card-body">
@@ -36,7 +36,7 @@
 {% endif %}
 
 {% if result %}
-<div class="alert alert-success">
+<div class="alert alert-success text-break">
   Model dilatih dengan <strong>{{ "{:,}".format(n_rows) }}</strong> baris dari <code>{{ filename }}</code>
   dan disimpan sebagai <code>models/{{ model_file }}</code>.
 </div>
@@ -44,23 +44,23 @@
 <div class="row g-3 mb-4">
   <div class="col-md-7">
     <div class="row g-3">
-      <div class="col-4"><div class="card"><div class="card-body">
-        <div class="text-secondary small">Accuracy (train)</div>
+      <div class="col-4"><div class="card h-100"><div class="card-body p-2 p-sm-3">
+        <div class="text-secondary metric-label">Accuracy (train)</div>
         <div class="metric-value">{{ "%.4f"|format(metrics.accuracy) }}</div>
       </div></div></div>
-      <div class="col-4"><div class="card"><div class="card-body">
-        <div class="text-secondary small">Precision (Lulus)</div>
+      <div class="col-4"><div class="card h-100"><div class="card-body p-2 p-sm-3">
+        <div class="text-secondary metric-label">Precision (Lulus)</div>
         <div class="metric-value">{{ "%.4f"|format(metrics.precision) }}</div>
       </div></div></div>
-      <div class="col-4"><div class="card"><div class="card-body">
-        <div class="text-secondary small">Recall (Lulus)</div>
+      <div class="col-4"><div class="card h-100"><div class="card-body p-2 p-sm-3">
+        <div class="text-secondary metric-label">Recall (Lulus)</div>
         <div class="metric-value">{{ "%.4f"|format(metrics.recall) }}</div>
       </div></div></div>
     </div>
-    <a class="btn btn-outline-primary mt-3" href="{{ url_for('download', filename=pred_file) }}">Unduh CSV prediksi</a>
+    <a class="btn btn-outline-primary mt-3 w-100 w-sm-auto" href="{{ url_for('download', filename=pred_file) }}">Unduh CSV prediksi</a>
   </div>
   <div class="col-md-5">
-    <div class="card"><div class="card-body text-center">
+    <div class="card"><div class="card-body text-center p-2 p-sm-3">
       <img class="img-fluid" src="data:image/png;base64,{{ cm_image }}" alt="Confusion matrix data train">
     </div></div>
   </div>

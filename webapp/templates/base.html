@@ -7,20 +7,36 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap.min.css') }}">
   <script defer src="{{ url_for('static', filename='vendor/alpine.min.js') }}"></script>
   <style>
-    .preview-box { max-height: 420px; overflow: auto; }
-    .preview-box th { position: sticky; top: 0; background: #f8f9fa; white-space: nowrap; }
+    /* Tabel preview bisa digeser ke samping dan ke bawah, header tetap terlihat */
+    .preview-box { max-height: 60vh; overflow: auto; -webkit-overflow-scrolling: touch; }
+    .preview-box table { font-size: .85rem; }
+    .preview-box th { position: sticky; top: 0; background: #f8f9fa; white-space: nowrap; text-align: left !important; }
     .preview-box td { white-space: nowrap; }
-    .metric-value { font-size: 1.75rem; font-weight: 600; }
+    /* Angka metrik mengecil otomatis di layar HP */
+    .metric-value { font-size: clamp(1.1rem, 5vw, 1.75rem); font-weight: 600; }
+    .metric-label { font-size: .75rem; }
+    /* Tombol selebar layar di HP, ukuran normal mulai layar >= 576px */
+    @media (min-width: 576px) { .w-sm-auto { width: auto !important; } }
   </style>
 </head>
 <body class="bg-light">
-  <nav class="navbar navbar-expand bg-white border-bottom mb-4">
+  <!-- Di layar kecil menu disembunyikan di balik tombol ☰ (Bootstrap collapse) -->
+  <nav class="navbar navbar-expand-md bg-white border-bottom mb-3 mb-md-4">
     <div class="container">
-      <a class="navbar-brand fw-semibold" href="{{ url_for('index') }}">Klasifikasi Kelulusan Mahasiswa</a>
-      <div class="navbar-nav">
-        <a class="nav-link {% if request.endpoint == 'index' %}active{% endif %}" href="{{ url_for('index') }}">Beranda</a>
-        <a class="nav-link {% if request.endpoint == 'train' %}active{% endif %}" href="{{ url_for('train') }}">Training</a>
-        <a class="nav-link {% if request.endpoint == 'test' %}active{% endif %}" href="{{ url_for('test') }}">Testing</a>
+      <a class="navbar-brand fw-semibold" href="{{ url_for('index') }}">
+        <span class="d-none d-sm-inline">Klasifikasi Kelulusan Mahasiswa</span>
+        <span class="d-sm-none">Klasifikasi Kelulusan</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+              aria-controls="menu" aria-expanded="false" aria-label="Buka menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <div class="navbar-nav ms-md-auto">
+          <a class="nav-link {% if request.endpoint == 'index' %}active{% endif %}" href="{{ url_for('index') }}">Beranda</a>
+          <a class="nav-link {% if request.endpoint == 'train' %}active{% endif %}" href="{{ url_for('train') }}">Training</a>
+          <a class="nav-link {% if request.endpoint == 'test' %}active{% endif %}" href="{{ url_for('test') }}">Testing</a>
+        </div>
       </div>
     </div>
   </nav>
