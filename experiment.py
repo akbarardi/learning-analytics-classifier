@@ -109,8 +109,6 @@ def plot_rf_importance(model_path, save_path, top_n=15):
 def nb_feature_table(pipeline, df):
     """
     Tabel 55 fitur yang dilihat GaussianNB: 12 numerik + 43 kolom one-hot.
-    Kolom numerik diganti nilai ASLI (belum di-scale). GaussianNB tidak terpengaruh
-    scaling, jadi prediksinya tetap sama. Kolom one-hot tetap bernilai 0/1.
     """
     preprocessor = pipeline.named_steps["preprocessor"]
     X_raw = get_features(df)
@@ -123,8 +121,6 @@ def nb_feature_table(pipeline, df):
 def save_nb_params(train_path, model_path, save_path):
     """
     Simpan parameter Naive Bayes (semua 55 fitur) untuk contoh perhitungan manual.
-    Mean dan varians dihitung per kelas dari data train, varians memakai ddof=0
-    (varians populasi), sama seperti GaussianNB.
     """
     df = load_data(train_path)
     y = make_target(df)
@@ -150,7 +146,7 @@ def save_nb_params(train_path, model_path, save_path):
 def check_nb_params(params_path, model_path, test_path):
     """
     Hitung prediksi Naive Bayes secara manual dari file parameter, lalu bandingkan
-    dengan nb_80.predict. Skor tiap kelas = log(prior) + jumlah log-likelihood Gaussian.
+    dengan nb_80.predict.
     """
     params = pd.read_csv(params_path)
     df = load_data(test_path)
