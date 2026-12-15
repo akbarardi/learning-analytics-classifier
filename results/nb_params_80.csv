@@ -1,25 +1,111 @@
-kelas,class_prior,fitur,mean,var
-Lulus,0.472041,num_of_prev_attempts,0.111716,0.153672
-Lulus,0.472041,studied_credits,73.739844,1280.017467
-Lulus,0.472041,date_registration,-66.749838,2245.954887
-Lulus,0.472041,module_presentation_length,256.753575,169.343321
-Lulus,0.472041,total_vle_materials,312.84376,20416.054968
-Lulus,0.472041,total_clicks,2064.687195,3928205.264682
-Lulus,0.472041,active_days,91.378453,2820.991482
-Lulus,0.472041,unique_vle_accessed,92.091079,3332.634457
-Lulus,0.472041,avg_clicks_per_day,20.777969,124.594629
-Lulus,0.472041,avg_score,78.560524,121.839975
-Lulus,0.472041,num_assessments,8.60871,8.787743
-Lulus,0.472041,num_banked,0.04363,0.235909
-Tidak Lulus,0.527959,num_of_prev_attempts,0.212117,0.301222
-Tidak Lulus,0.527959,studied_credits,85.22156,2020.47975
-Tidak Lulus,0.527959,date_registration,-71.977335,2574.501302
-Tidak Lulus,0.527959,module_presentation_length,255.403095,176.608763
-Tidak Lulus,0.527959,total_vle_materials,328.926921,18301.075874
-Tidak Lulus,0.527959,total_clicks,450.665989,633141.349427
-Tidak Lulus,0.527959,active_days,23.181389,886.748516
-Tidak Lulus,0.527959,unique_vle_accessed,31.861906,1288.995967
-Tidak Lulus,0.527959,avg_clicks_per_day,13.744562,158.483981
-Tidak Lulus,0.527959,avg_score,38.964514,1205.16043
-Tidak Lulus,0.527959,num_assessments,2.416533,9.527648
-Tidak Lulus,0.527959,num_banked,0.074749,0.353776
+kelas,class_prior,fitur,jenis,mean,var
+Lulus,0.472041,code_module_AAA,kategorikal one-hot,0.035424,0.034169
+Lulus,0.472041,code_module_BBB,kategorikal one-hot,0.244313,0.184624
+Lulus,0.472041,code_module_CCC,kategorikal one-hot,0.107166,0.095682
+Lulus,0.472041,code_module_DDD,kategorikal one-hot,0.170214,0.141242
+Lulus,0.472041,code_module_EEE,kategorikal one-hot,0.106516,0.09517
+Lulus,0.472041,code_module_FFF,kategorikal one-hot,0.238869,0.181811
+Lulus,0.472041,code_module_GGG,kategorikal one-hot,0.097498,0.087992
+Lulus,0.472041,gender_F,kategorikal one-hot,0.463438,0.248663
+Lulus,0.472041,gender_M,kategorikal one-hot,0.536562,0.248663
+Lulus,0.472041,region_East Anglian Region,kategorikal one-hot,0.106679,0.095298
+Lulus,0.472041,region_East Midlands Region,kategorikal one-hot,0.067598,0.063029
+Lulus,0.472041,region_Ireland,kategorikal one-hot,0.044036,0.042097
+Lulus,0.472041,region_London Region,kategorikal one-hot,0.090591,0.082385
+Lulus,0.472041,region_North Region,kategorikal one-hot,0.05988,0.056294
+Lulus,0.472041,region_North Western Region,kategorikal one-hot,0.076779,0.070884
+Lulus,0.472041,region_Scotland,kategorikal one-hot,0.110253,0.098098
+Lulus,0.472041,region_South East Region,kategorikal one-hot,0.069711,0.064851
+Lulus,0.472041,region_South Region,kategorikal one-hot,0.104729,0.093761
+Lulus,0.472041,region_South West Region,kategorikal one-hot,0.078648,0.072463
+Lulus,0.472041,region_Wales,kategorikal one-hot,0.061017,0.057294
+Lulus,0.472041,region_West Midlands Region,kategorikal one-hot,0.071986,0.066804
+Lulus,0.472041,region_Yorkshire Region,kategorikal one-hot,0.058092,0.054718
+Lulus,0.472041,highest_education_A Level or Equivalent,kategorikal one-hot,0.471401,0.249182
+Lulus,0.472041,highest_education_HE Qualification,kategorikal one-hot,0.173139,0.143162
+Lulus,0.472041,highest_education_Lower Than A Level,kategorikal one-hot,0.334823,0.222717
+Lulus,0.472041,highest_education_No Formal quals,kategorikal one-hot,0.006744,0.006698
+Lulus,0.472041,highest_education_Post Graduate Qualification,kategorikal one-hot,0.013893,0.0137
+Lulus,0.472041,imd_band_0-10%,kategorikal one-hot,0.076129,0.070334
+Lulus,0.472041,imd_band_10-20,kategorikal one-hot,0.087179,0.079579
+Lulus,0.472041,imd_band_20-30%,kategorikal one-hot,0.097335,0.087861
+Lulus,0.472041,imd_band_30-40%,kategorikal one-hot,0.106516,0.09517
+Lulus,0.472041,imd_band_40-50%,kategorikal one-hot,0.09896,0.089167
+Lulus,0.472041,imd_band_50-60%,kategorikal one-hot,0.100097,0.090078
+Lulus,0.472041,imd_band_60-70%,kategorikal one-hot,0.099448,0.089558
+Lulus,0.472041,imd_band_70-80%,kategorikal one-hot,0.096116,0.086878
+Lulus,0.472041,imd_band_80-90%,kategorikal one-hot,0.096523,0.087206
+Lulus,0.472041,imd_band_90-100%,kategorikal one-hot,0.094491,0.085563
+Lulus,0.472041,imd_band_Unknown,kategorikal one-hot,0.047205,0.044977
+Lulus,0.472041,age_band_0-35,kategorikal one-hot,0.668671,0.22155
+Lulus,0.472041,age_band_35-55,kategorikal one-hot,0.322798,0.2186
+Lulus,0.472041,age_band_55<=,kategorikal one-hot,0.008531,0.008458
+Lulus,0.472041,disability_N,kategorikal one-hot,0.921189,0.072599
+Lulus,0.472041,disability_Y,kategorikal one-hot,0.078811,0.072599
+Lulus,0.472041,num_of_prev_attempts,numerik,0.111716,0.153672
+Lulus,0.472041,studied_credits,numerik,73.739844,1280.017467
+Lulus,0.472041,date_registration,numerik,-66.749838,2245.954887
+Lulus,0.472041,module_presentation_length,numerik,256.753575,169.343321
+Lulus,0.472041,total_vle_materials,numerik,312.84376,20416.054968
+Lulus,0.472041,total_clicks,numerik,2064.687195,3928205.264682
+Lulus,0.472041,active_days,numerik,91.378453,2820.991482
+Lulus,0.472041,unique_vle_accessed,numerik,92.091079,3332.634457
+Lulus,0.472041,avg_clicks_per_day,numerik,20.777969,124.594629
+Lulus,0.472041,avg_score,numerik,78.560524,121.839975
+Lulus,0.472041,num_assessments,numerik,8.60871,8.787743
+Lulus,0.472041,num_banked,numerik,0.04363,0.235909
+Tidak Lulus,0.527959,code_module_AAA,kategorikal one-hot,0.013221,0.013046
+Tidak Lulus,0.527959,code_module_BBB,kategorikal one-hot,0.244515,0.184728
+Tidak Lulus,0.527959,code_module_CCC,kategorikal one-hot,0.159741,0.134224
+Tidak Lulus,0.527959,code_module_DDD,kategorikal one-hot,0.210882,0.166411
+Tidak Lulus,0.527959,code_module_EEE,kategorikal one-hot,0.074895,0.069285
+Tidak Lulus,0.527959,code_module_FFF,kategorikal one-hot,0.23805,0.181382
+Tidak Lulus,0.527959,code_module_GGG,kategorikal one-hot,0.058695,0.05525
+Tidak Lulus,0.527959,gender_F,kategorikal one-hot,0.44254,0.246698
+Tidak Lulus,0.527959,gender_M,kategorikal one-hot,0.55746,0.246698
+Tidak Lulus,0.527959,region_East Anglian Region,kategorikal one-hot,0.100174,0.090139
+Tidak Lulus,0.527959,region_East Midlands Region,kategorikal one-hot,0.075694,0.069964
+Tidak Lulus,0.527959,region_Ireland,kategorikal one-hot,0.030801,0.029852
+Tidak Lulus,0.527959,region_London Region,kategorikal one-hot,0.107511,0.095953
+Tidak Lulus,0.527959,region_North Region,kategorikal one-hot,0.052739,0.049957
+Tidak Lulus,0.527959,region_North Western Region,kategorikal one-hot,0.100102,0.090081
+Tidak Lulus,0.527959,region_Scotland,kategorikal one-hot,0.103225,0.09257
+Tidak Lulus,0.527959,region_South East Region,kategorikal one-hot,0.059276,0.055763
+Tidak Lulus,0.527959,region_South Region,kategorikal one-hot,0.084847,0.077648
+Tidak Lulus,0.527959,region_South West Region,kategorikal one-hot,0.069156,0.064373
+Tidak Lulus,0.527959,region_Wales,kategorikal one-hot,0.066759,0.062302
+Tidak Lulus,0.527959,region_West Midlands Region,kategorikal one-hot,0.083902,0.076863
+Tidak Lulus,0.527959,region_Yorkshire Region,kategorikal one-hot,0.065814,0.061483
+Tidak Lulus,0.527959,highest_education_A Level or Equivalent,kategorikal one-hot,0.39198,0.238332
+Tidak Lulus,0.527959,highest_education_HE Qualification,kategorikal one-hot,0.12095,0.106321
+Tidak Lulus,0.527959,highest_education_Lower Than A Level,kategorikal one-hot,0.466148,0.248854
+Tidak Lulus,0.527959,highest_education_No Formal quals,kategorikal one-hot,0.014456,0.014247
+Tidak Lulus,0.527959,highest_education_Post Graduate Qualification,kategorikal one-hot,0.006465,0.006423
+Tidak Lulus,0.527959,imd_band_0-10%,kategorikal one-hot,0.125745,0.109933
+Tidak Lulus,0.527959,imd_band_10-20,kategorikal one-hot,0.125091,0.109443
+Tidak Lulus,0.527959,imd_band_20-30%,kategorikal one-hot,0.124655,0.109116
+Tidak Lulus,0.527959,imd_band_30-40%,kategorikal one-hot,0.109473,0.097488
+Tidak Lulus,0.527959,imd_band_40-50%,kategorikal one-hot,0.101845,0.091473
+Tidak Lulus,0.527959,imd_band_50-60%,kategorikal one-hot,0.090658,0.082439
+Tidak Lulus,0.527959,imd_band_60-70%,kategorikal one-hot,0.082014,0.075287
+Tidak Lulus,0.527959,imd_band_70-80%,kategorikal one-hot,0.081142,0.074558
+Tidak Lulus,0.527959,imd_band_80-90%,kategorikal one-hot,0.07366,0.068234
+Tidak Lulus,0.527959,imd_band_90-100%,kategorikal one-hot,0.063127,0.059142
+Tidak Lulus,0.527959,imd_band_Unknown,kategorikal one-hot,0.022592,0.022081
+Tidak Lulus,0.527959,age_band_0-35,kategorikal one-hot,0.733546,0.195456
+Tidak Lulus,0.527959,age_band_35-55,kategorikal one-hot,0.26195,0.193332
+Tidak Lulus,0.527959,age_band_55<=,kategorikal one-hot,0.004504,0.004484
+Tidak Lulus,0.527959,disability_N,kategorikal one-hot,0.886605,0.100537
+Tidak Lulus,0.527959,disability_Y,kategorikal one-hot,0.113395,0.100537
+Tidak Lulus,0.527959,num_of_prev_attempts,numerik,0.212117,0.301222
+Tidak Lulus,0.527959,studied_credits,numerik,85.22156,2020.47975
+Tidak Lulus,0.527959,date_registration,numerik,-71.977335,2574.501302
+Tidak Lulus,0.527959,module_presentation_length,numerik,255.403095,176.608763
+Tidak Lulus,0.527959,total_vle_materials,numerik,328.926921,18301.075874
+Tidak Lulus,0.527959,total_clicks,numerik,450.665989,633141.349427
+Tidak Lulus,0.527959,active_days,numerik,23.181389,886.748516
+Tidak Lulus,0.527959,unique_vle_accessed,numerik,31.861906,1288.995967
+Tidak Lulus,0.527959,avg_clicks_per_day,numerik,13.744562,158.483981
+Tidak Lulus,0.527959,avg_score,numerik,38.964514,1205.16043
+Tidak Lulus,0.527959,num_assessments,numerik,2.416533,9.527648
+Tidak Lulus,0.527959,num_banked,numerik,0.074749,0.353776
