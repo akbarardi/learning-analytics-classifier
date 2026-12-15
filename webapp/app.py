@@ -15,18 +15,17 @@ import pandas as pd
 from flask import Flask, render_template, request, send_from_directory
 from werkzeug.utils import secure_filename
 
-# Supaya common.py (di folder utama) bisa diimpor
 BASE_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(BASE_DIR))
 
-from common import (MODEL_NAMES, TARGET_COL, build_pipeline, compute_metrics,  # noqa: E402
+from common import (MODEL_NAMES, TARGET_COL, build_pipeline, compute_metrics,
                     get_features, load_data, make_target, plot_confusion_matrix,
                     ratio_from_filename, save_predictions)
 
 MODELS_DIR = BASE_DIR / "models"
 RESULTS_DIR = BASE_DIR / "results"
 PREDICTIONS_DIR = BASE_DIR / "predictions"
-UPLOAD_DIR = Path(__file__).resolve().parent / "uploads"  # file upload sementara
+UPLOAD_DIR = Path(__file__).resolve().parent / "uploads"
 ALLOWED_EXT = {".csv", ".xlsx", ".xls"}
 
 app = Flask(__name__)
@@ -48,7 +47,7 @@ def read_upload(file):
     file.save(path)
     try:
         return load_data(path), filename
-    except Exception:  # ekstensi sudah dicek di atas, jadi error di sini = isi file rusak
+    except Exception:
         raise ValueError("File tidak bisa dibaca. Pastikan isinya tabel CSV/Excel yang valid.")
     finally:
         path.unlink(missing_ok=True)

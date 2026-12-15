@@ -1,13 +1,7 @@
-"""
-Fungsi-fungsi bersama untuk train.py, test.py, experiment.py, dan webapp.
-
-Semua logika machine learning (kolom fitur, label, preprocessing, model, metrik)
-ada di file ini supaya tidak ditulis berulang-ulang.
-"""
 from pathlib import Path
 
 import matplotlib
-matplotlib.use("Agg")  # backend tanpa jendela, aman untuk server/terminal
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 from sklearn.compose import ColumnTransformer
@@ -20,9 +14,6 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from sklearn.tree import DecisionTreeClassifier
 
-# ----------------------------------------------------------------------------
-# Konstanta
-# ----------------------------------------------------------------------------
 RANDOM_STATE = 42
 TARGET_COL = "final_result"
 
@@ -41,7 +32,7 @@ NUMERIC_COLS = [
     "avg_score", "num_assessments", "num_banked",
 ]
 
-# Empat kelas asli dipetakan menjadi dua kelas (Withdrawn tidak dibuang)
+# Empat kelas asli dipetakan menjadi dua kelas
 LABEL_MAP = {
     "Pass": "Lulus",
     "Distinction": "Lulus",
@@ -49,7 +40,7 @@ LABEL_MAP = {
     "Withdrawn": "Tidak Lulus",
 }
 POS_LABEL = "Lulus"
-LABELS = ["Lulus", "Tidak Lulus"]  # urutan baris/kolom confusion matrix
+LABELS = ["Lulus", "Tidak Lulus"]
 
 MODEL_NAMES = {
     "nb": "Naive Bayes",
@@ -97,7 +88,6 @@ def get_features(df):
     """Ambil kolom fitur saja (kolom lain di file dibiarkan, tidak dihapus)."""
     check_columns(df)
     X = df[CATEGORICAL_COLS + NUMERIC_COLS].copy()
-    # Pengaman: kategorikal diperlakukan sebagai teks, numerik sebagai angka.
     X[CATEGORICAL_COLS] = X[CATEGORICAL_COLS].astype("object")
     X[NUMERIC_COLS] = X[NUMERIC_COLS].apply(pd.to_numeric, errors="coerce")
     return X
@@ -124,7 +114,6 @@ def make_model(model_name):
 def build_pipeline(model_name):
     """Pipeline = preprocessing + model. Di-fit hanya dengan data train."""
     categorical = Pipeline([
-        # Imputer hanya pengaman jika file baru punya sel kosong
         ("imputer", SimpleImputer(strategy="constant", fill_value="Unknown")),
         ("onehot", OneHotEncoder(handle_unknown="ignore", sparse_output=False)),
     ])
@@ -134,7 +123,7 @@ def build_pipeline(model_name):
     ])
     preprocessor = ColumnTransformer(
         [("cat", categorical, CATEGORICAL_COLS), ("num", numeric, NUMERIC_COLS)],
-        verbose_feature_names_out=False,  # nama fitur tanpa awalan "cat__"/"num__"
+        verbose_feature_names_out=False,
     )
     return Pipeline([("preprocessor", preprocessor), ("model", make_model(model_name))])
 

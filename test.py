@@ -35,7 +35,7 @@ def main():
     pipeline = joblib.load(model_path)
     y_pred = pipeline.predict(X)
 
-    name = model_path.stem  # contoh: rf_80
+    name = model_path.stem
     pred_path = Path("predictions") / f"test_pred_{name}.csv"
     save_predictions(df, y_pred, pred_path)
 

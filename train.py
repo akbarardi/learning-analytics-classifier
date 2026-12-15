@@ -38,7 +38,7 @@ def main():
     print(f"Algoritma  : {MODEL_NAMES[args.model]}")
 
     pipeline = build_pipeline(args.model)
-    pipeline.fit(X, y)  # preprocessing + model di-fit hanya dengan data train
+    pipeline.fit(X, y)
 
     model_path.parent.mkdir(parents=True, exist_ok=True)
     joblib.dump(pipeline, model_path, compress=3)

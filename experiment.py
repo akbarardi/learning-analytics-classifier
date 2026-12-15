@@ -26,7 +26,6 @@ SPLITS_DIR = Path("splits")
 MODELS_DIR = Path("models")
 RESULTS_DIR = Path("results")
 
-# Warna tetap per model (urutan kategorikal yang aman untuk buta warna)
 MODEL_COLORS = {"nb": "#257de0", "dt": "#f47230", "rf": "#00b894", "lr": "#f2a600"}
 
 
@@ -76,7 +75,7 @@ def plot_comparison(results, save_path):
         ax.bar_label(bars, fmt="%.3f", fontsize=8, padding=2, color="#191919")
     ax.set_xticks(range(len(ratios)), [f"Rasio {r}" for r in ratios])
     ax.set_ylabel("Test accuracy")
-    ax.set_ylim(0, 1.0)  # batang dimulai dari 0 agar selisih tidak terlihat dilebih-lebihkan
+    ax.set_ylim(0, 1.0)
     ax.set_title("Perbandingan test accuracy per model dan rasio split", pad=28)
     ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncols=4, frameon=False, fontsize=9)
     ax.grid(axis="y", color="#e6e6e6")
@@ -109,13 +108,6 @@ def plot_rf_importance(model_path, save_path, top_n=15):
 def save_nb_params(train_path, model_path, save_path):
     """
     Simpan parameter Naive Bayes untuk contoh perhitungan manual.
-
-    class_prior diambil dari model (= proporsi kelas di data train).
-    Mean dan varians dihitung LANGSUNG dari data train per kelas, dalam nilai ASLI
-    (belum di-StandardScaler), hanya untuk fitur numerik. Varians memakai ddof=0
-    (varians populasi), sama seperti cara GaussianNB menghitung var_.
-    Catatan: GaussianNB menambahkan angka sangat kecil (var_smoothing) ke varians
-    agar tidak nol; untuk hitung manual hal ini bisa diabaikan.
     """
     df = load_data(train_path)
     y = make_target(df)
