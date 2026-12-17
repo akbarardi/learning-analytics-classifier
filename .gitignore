@@ -14,3 +14,11 @@ predictions/
 
 # File upload sementara webapp
 webapp/uploads/
+
+# QA dependencies, generated reports and local datasets
+.venv/
+.pytest_cache/
+node_modules/
+reports/
+e2e/test-results/
+e2e/playwright-report/
