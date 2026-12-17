@@ -134,6 +134,7 @@ def test():
                 raise ValueError("Pilih model yang valid. Latih model dulu jika daftar kosong.")
             df, filename = read_upload(request.files.get("file"))
             X = get_features(df)
+            y = make_target(df) if TARGET_COL in df.columns else None
 
             pipeline = joblib.load(MODELS_DIR / model_file)
             y_pred = pipeline.predict(X)
@@ -143,8 +144,8 @@ def test():
 
             context.update(result=True, n_rows=len(df), filename=filename,
                            pred_file=pred_file, preview=preview_html(pred_df))
-            if TARGET_COL in df.columns:
-                metrics = compute_metrics(make_target(df), y_pred)
+            if y is not None:
+                metrics = compute_metrics(y, y_pred)
                 context.update(metrics=metrics,
                                cm_image=cm_to_base64(metrics["confusion_matrix"],
                                                      f"Test - {name}"))
