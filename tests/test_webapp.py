@@ -73,7 +73,8 @@ def test_web06_full_matrix_and_preview(client, splits):
     test = splits[90][1]
     response = client.post("/test", data={"model_file": "dt_90.joblib",
                            "file": (io.BytesIO(test.to_csv(index=False).encode()), "test.csv")})
-    exported = pd.read_csv(server.PREDICTIONS_DIR / "test_pred_dt_90.csv")
+    [exported_path] = server.PREDICTIONS_DIR.glob("*/test_pred_dt_90.csv")
+    exported = pd.read_csv(exported_path)
     pd.testing.assert_frame_equal(test, exported.drop(columns="prediksi"))
     counts = measure(labels(test), exported.prediksi)
     matrix = np.array([[counts["tp"], counts["fn"]], [counts["fp"], counts["tn"]]])

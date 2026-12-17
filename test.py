@@ -33,7 +33,10 @@ def main():
     except (ValueError, OSError) as e:
         sys.exit(f"Error: {e}")
 
-    pipeline = joblib.load(model_path)
+    try:
+        pipeline = joblib.load(model_path)
+    except Exception:
+        sys.exit(f"Error: file model '{model_path}' tidak bisa dibaca. Latih ulang model tersebut.")
     y_pred = pipeline.predict(X)
 
     name = model_path.stem

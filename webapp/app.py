@@ -8,6 +8,7 @@ lalu buka http://127.0.0.1:5000
 import base64
 import io
 import sys
+import uuid
 from pathlib import Path
 
 import joblib
@@ -68,6 +69,29 @@ def preview_html(pred_df):
     )
 
 
+def save_run_predictions(df, y_pred, filename):
+    """Simpan prediksi di subfolder unik per eksekusi agar sesi lain tidak menimpanya."""
+    pred_file = f"{uuid.uuid4().hex}/{filename}"
+    return save_predictions(df, y_pred, PREDICTIONS_DIR / pred_file), pred_file
+
+
+def unused_model_name(name):
+    """Nama model yang belum dipakai, supaya model yang sudah ada tidak tertimpa."""
+    candidate, i = name, 2
+    while (MODELS_DIR / f"{candidate}.joblib").exists():
+        candidate, i = f"{name}_{i}", i + 1
+    return candidate
+
+
+def load_model(model_file):
+    try:
+        return joblib.load(MODELS_DIR / model_file)
+    except Exception:
+        app.logger.exception("Gagal memuat model %s", model_file)
+        raise ValueError(f"Model '{model_file}' tidak bisa dibaca. File mungkin rusak, "
+                         "latih ulang model tersebut.")
+
+
 def list_models():
     return sorted(p.name for p in MODELS_DIR.glob("*.joblib"))
 
@@ -102,14 +126,13 @@ def train():
 
             pipeline = build_pipeline(model_name)
             pipeline.fit(X, y)
-            name = f"{model_name}_{ratio_from_filename(filename)}"
+            name = unused_model_name(f"{model_name}_{ratio_from_filename(filename)}")
             MODELS_DIR.mkdir(exist_ok=True)
             joblib.dump(pipeline, MODELS_DIR / f"{name}.joblib", compress=3)
 
             y_pred = pipeline.predict(X)
             metrics = compute_metrics(y, y_pred)
-            pred_file = f"train_pred_{name}.csv"
-            pred_df = save_predictions(df, y_pred, PREDICTIONS_DIR / pred_file)
+            pred_df, pred_file = save_run_predictions(df, y_pred, f"train_pred_{name}.csv")
 
             context.update(
                 result=True, metrics=metrics, n_rows=len(df), filename=filename,
@@ -136,11 +159,10 @@ def test():
             X = get_features(df)
             y = make_target(df) if TARGET_COL in df.columns else None
 
-            pipeline = joblib.load(MODELS_DIR / model_file)
+            pipeline = load_model(model_file)
             y_pred = pipeline.predict(X)
             name = Path(model_file).stem
-            pred_file = f"test_pred_{name}.csv"
-            pred_df = save_predictions(df, y_pred, PREDICTIONS_DIR / pred_file)
+            pred_df, pred_file = save_run_predictions(df, y_pred, f"test_pred_{name}.csv")
 
             context.update(result=True, n_rows=len(df), filename=filename,
                            pred_file=pred_file, preview=preview_html(pred_df))
