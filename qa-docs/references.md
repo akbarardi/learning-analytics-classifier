@@ -1,0 +1,9 @@
+# Referensi dan atribusi
+
+- Deskripsi Tugas Artificial Intelligence, Informatika Universitas Widyatama, 2025–2026, hlm. 1–3. Gunakan dokumen resmi dari dosen sebagai acuan penilaian. Dokumen asli tidak disalin ke repositori.
+- Kuzilek, J., Hlosta, M., & Zdrahal, Z. (2015). [Open University Learning Analytics dataset](https://doi.org/10.24432/C5KK69). UCI Machine Learning Repository. [Halaman dataset](https://archive.ics.uci.edu/dataset/349/open+university+learning+analytics+dataset), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Kelompok menggabungkan tujuh tabel, melakukan imputasi, agregasi per pendaftaran, pemetaan label, pemisahan dan prediksi. QA merekonstruksi hasil dan membuat turunan kecil untuk pengujian. Pertahankan atribusi saat membagikan data atau turunannya.
+- [Kode dan eksperimen kelompok pada 7766632](https://github.com/akbarardi/learning-analytics-classifier/tree/77666320c8bdd363e1dfc31bfd8756bad8625c4b). Grafik eksperimen, pipeline, template dan perhitungan parameter NB berasal dari anggota kelompok. Screenshot, hitungan pembanding dan laporan QA berasal dari eksekusi lokal 16 Desember 2026.
+- Scikit-learn, [data leakage](https://scikit-learn.org/stable/common_pitfalls.html#data-leakage) serta [cross-validation dan pemisahan kelompok](https://scikit-learn.org/stable/modules/cross_validation.html). Acuan rekomendasi validasi.
+- Rujukan teknis untuk pemeliharaan pengujian tersedia pada [Playwright Test](https://playwright.dev/docs/intro), [fixture Playwright](https://playwright.dev/docs/test-fixtures), [Pytest](https://docs.pytest.org/en/stable/) dan [pytest-html](https://pytest-html.readthedocs.io/).
+
+Jangan mengklaim algoritma anggota lain sebagai buatan QA. Cantumkan bantuan AI sesuai kebijakan kampus, tinjau hasil dan lengkapi pernyataan anti-plagiarisme melalui ketua kelompok. Materi ini tidak menggantikan pernyataan yang harus ditandatangani.

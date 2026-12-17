@@ -1,0 +1,15 @@
+{
+  "name": "oulad-e2e",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "typecheck": "tsc --noEmit",
+    "report": "playwright show-report ../reports/playwright"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0",
+    "typescript": "^5.9.0",
+    "@types/node": "^24.0.0",
+    "csv-parse": "^6.1.0"
+  }
+}

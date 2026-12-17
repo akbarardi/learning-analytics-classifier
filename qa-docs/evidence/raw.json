@@ -1,0 +1,36 @@
+{
+  "sha256": "f2ed1902616c1fe8d2824d872c0b7d2d72be435bf0124d077044fe4be2c6d3e4",
+  "rows": {
+    "courses": 22,
+    "assessments": 206,
+    "studentAssessment": 173912,
+    "studentInfo": 32593,
+    "studentRegistration": 32593,
+    "studentVle": 10655280,
+    "vle": 6364
+  },
+  "missing_registration": 45,
+  "global_median": -57.0,
+  "by_split": {
+    "75": {
+      "train_missing": 31,
+      "test_missing": 14,
+      "train_median": -57.0,
+      "affected_values": 0
+    },
+    "80": {
+      "train_missing": 33,
+      "test_missing": 12,
+      "train_median": -57.0,
+      "affected_values": 0
+    },
+    "90": {
+      "train_missing": 41,
+      "test_missing": 4,
+      "train_median": -57.0,
+      "affected_values": 0
+    }
+  },
+  "exam_submissions": 4959,
+  "after_day_90": 102861
+}
