@@ -90,6 +90,11 @@ def get_features(df):
     X = df[CATEGORICAL_COLS + NUMERIC_COLS].copy()
     X[CATEGORICAL_COLS] = X[CATEGORICAL_COLS].astype("object")
     X[NUMERIC_COLS] = X[NUMERIC_COLS].apply(pd.to_numeric, errors="coerce")
+    # Sel kosong boleh (nanti diisi median), tapi kolom yang isinya tidak ada satu pun angka ditolak
+    unreadable = [c for c in NUMERIC_COLS if X[c].isna().all() and df[c].notna().any()]
+    if unreadable:
+        detail = ", ".join(f"{c} ({df[c].notna().sum()} nilai)" for c in unreadable)
+        raise ValueError("Kolom numerik tidak berisi angka yang bisa dibaca: " + detail)
     return X
 
 

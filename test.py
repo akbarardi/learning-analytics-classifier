@@ -29,10 +29,14 @@ def main():
     try:
         df = load_data(args.test)
         X = get_features(df)
+        y = make_target(df) if TARGET_COL in df.columns else None
     except (ValueError, OSError) as e:
         sys.exit(f"Error: {e}")
 
-    pipeline = joblib.load(model_path)
+    try:
+        pipeline = joblib.load(model_path)
+    except Exception:
+        sys.exit(f"Error: file model '{model_path}' tidak bisa dibaca. Latih ulang model tersebut.")
     y_pred = pipeline.predict(X)
 
     name = model_path.stem
@@ -42,16 +46,11 @@ def main():
     print(f"Data test : {args.test} ({len(df):,} baris)")
     print(f"Model     : {model_path}")
 
-    if TARGET_COL not in df.columns:
+    if y is None:
         print(f"\nKolom '{TARGET_COL}' tidak ada, jadi metrik tidak bisa dihitung.")
         print("Hanya prediksi yang disimpan.")
         print(f"Prediksi disimpan : {pred_path}")
         return
-
-    try:
-        y = make_target(df)
-    except ValueError as e:
-        sys.exit(f"Error: {e}")
 
     metrics = compute_metrics(y, y_pred)
     print_metrics(metrics, f"Hasil testing {name}")
